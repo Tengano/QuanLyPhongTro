@@ -22,11 +22,11 @@
                     <p class="prose"><c:out value="${room.description}" /></p>
                     <div class="divider"></div>
                     <div class="room-meta">
-                        <span class="chip">📐 <fmt:formatNumber value="${room.area}" maxFractionDigits="1" /> m²</span>
-                        <span class="chip">🏢 Tầng ${room.floor}</span>
-                        <span class="chip">🛏 Nội thất cơ bản</span>
-                        <span class="chip">🛜 Wifi miễn phí</span>
-                        <span class="chip">🏍 Chỗ để xe</span>
+                        <span class="chip">Diện tích: <fmt:formatNumber value="${room.area}" maxFractionDigits="1" /> m²</span>
+                        <span class="chip">Tầng ${room.floor}</span>
+                        <span class="chip">Nội thất cơ bản</span>
+                        <span class="chip">Wifi miễn phí</span>
+                        <span class="chip">Có chỗ để xe</span>
                     </div>
                 </div>
             </div>
@@ -56,7 +56,7 @@
                         <p class="note-box">Phòng đang còn trống. Liên hệ ban quản lý để đặt lịch xem phòng
                             và làm hợp đồng thuê.</p>
                         <div class="btn-row mt-2">
-                            <a class="btn btn-primary" href="tel:0901234567">📞 0901 234 567</a>
+                            <a class="btn btn-primary" href="tel:0337336">📞 0337336226</a>
                             <a class="btn btn-outline" href="${ctx}/register">Đăng ký thuê</a>
                         </div>
                     </c:when>
@@ -96,8 +96,8 @@
                         <div class="room-body">
                             <h3><a href="${ctx}/rooms/detail?id=${item.id}">Phòng ${item.roomNumber}</a></h3>
                             <div class="room-meta">
-                                <span>📐 <fmt:formatNumber value="${item.area}" maxFractionDigits="1" /> m²</span>
-                                <span>🏢 Tầng ${item.floor}</span>
+                                <span>Diện tích: <fmt:formatNumber value="${item.area}" maxFractionDigits="1" /> m²</span>
+                                <span>Tầng ${item.floor}</span>
                             </div>
                             <div class="room-foot">
                                 <div class="room-price">

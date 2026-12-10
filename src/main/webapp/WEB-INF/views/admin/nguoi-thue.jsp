@@ -83,7 +83,6 @@
                             <tr>
                                 <td colspan="6">
                                     <div class="empty-state">
-                                        <div class="icon">👥</div>
                                         <h3>Chưa có người thuê phù hợp</h3>
                                         <p>Thêm người thuê mới hoặc thử từ khóa khác.</p>
                                     </div>

@@ -10,7 +10,7 @@
     <div class="container hero-grid">
         <div>
             <span class="eyebrow">Hệ thống quản lý phòng trọ hiện đại</span>
-            <h1>Tìm phòng trọ phù hợp,<br>quản lý <span>dễ dàng</span>.</h1>
+            <h1>Tìm phòng phù hợp,<br>quản lý <span>dễ dàng</span>.</h1>
             <p class="lead">KN giúp người thuê xem phòng, hợp đồng và hóa đơn mọi lúc;
                 giúp chủ nhà quản lý phòng, khách thuê và doanh thu trên một hệ thống duy nhất.</p>
             <div class="hero-actions">
@@ -28,10 +28,10 @@
         <div class="hero-card">
             <h3>Vì sao chọn KN?</h3>
             <ul>
-                <li><i>✅</i><span>Thông tin phòng, giá thuê và tiện ích rõ ràng, cập nhật liên tục.</span></li>
-                <li><i>🧾</i><span>Hóa đơn điện nước minh bạch theo chỉ số đồng hồ từng phòng.</span></li>
-                <li><i>🛠️</i><span>Gửi yêu cầu sửa chữa trực tuyến và theo dõi tiến độ xử lý.</span></li>
-                <li><i>📄</i><span>Quản lý hợp đồng, ngày hết hạn và tiền cọc tập trung.</span></li>
+                <li><span>- Thông tin phòng, giá thuê và tiện ích rõ ràng, cập nhật liên tục.</span></li>
+                <li><span>- Hóa đơn điện nước minh bạch theo chỉ số đồng hồ từng phòng.</span></li>
+                <li><span>- Gửi yêu cầu sửa chữa trực tuyến và theo dõi tiến độ xử lý.</span></li>
+                <li><span>- Quản lý hợp đồng, ngày hết hạn và tiền cọc tập trung.</span></li>
             </ul>
         </div>
     </div>
@@ -50,7 +50,6 @@
         <c:choose>
             <c:when test="${empty rooms}">
                 <div class="empty-state">
-                    <div class="icon">🏠</div>
                     <h3>Hiện chưa có phòng trống</h3>
                     <p>Vui lòng quay lại sau hoặc liên hệ ban quản lý để được tư vấn.</p>
                 </div>
@@ -66,8 +65,8 @@
                             <div class="room-body">
                                 <h3><a href="${ctx}/rooms/detail?id=${room.id}">Phòng ${room.roomNumber}</a></h3>
                                 <div class="room-meta">
-                                    <span>📐 <fmt:formatNumber value="${room.area}" maxFractionDigits="1" /> m²</span>
-                                    <span>🏢 Tầng ${room.floor}</span>
+                                    <span>Diện tích: <fmt:formatNumber value="${room.area}" maxFractionDigits="1" /> m²</span>
+                                    <span>Tầng ${room.floor}</span>
                                 </div>
                                 <p class="room-desc"><c:out value="${room.description}" /></p>
                                 <div class="room-foot">
@@ -100,7 +99,7 @@
             <c:forEach var="post" items="${posts}">
                 <article class="card post-card">
                     <div class="post-meta">
-                        <span>📢 Ban quản lý</span>
+                        <span>Ban quản lý</span>
                         <span>🗓 <fmt:formatDate value="${post.createdAt}" pattern="dd/MM/yyyy HH:mm" /></span>
                     </div>
                     <h2><a href="${ctx}/posts/detail?id=${post.id}"><c:out value="${post.title}" /></a></h2>

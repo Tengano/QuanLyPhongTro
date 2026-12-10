@@ -8,17 +8,16 @@
     <div class="container">
         <div class="auth-wrap">
             <div class="auth-side">
-                <h2>Bắt đầu thuê phòng</h2>
+                <h2>Đăng ký tài khoản thuê phòng</h2>
                 <p>Tạo tài khoản miễn phí để nhận thông báo, xem hợp đồng và thanh toán hóa đơn trực tuyến.</p>
                 <ul>
-                    <li>✅ Hồ sơ thuê được quản lý tập trung</li>
-                    <li>✅ Không bỏ lỡ thông báo thu tiền</li>
-                    <li>✅ Gửi yêu cầu sửa chữa mọi lúc</li>
+                    <li>- Hồ sơ thuê được quản lý tập trung</li>
+                    <li>- Không bỏ lỡ thông báo thu tiền</li>
+                    <li>- Gửi yêu cầu sửa chữa mọi lúc</li>
                 </ul>
             </div>
             <div class="auth-card">
                 <h1>Đăng ký tài khoản</h1>
-                <p class="muted">Các trường có dấu * là bắt buộc.</p>
 
                 <c:if test="${not empty error}">
                     <div class="alert alert-error">
@@ -56,7 +55,7 @@
                         <div class="full">
                             <label for="email">Địa chỉ email</label>
                             <input type="email" id="email" name="email"
-                                   value="<c:out value='${email}' />" placeholder="email@example.com">
+                                   value="<c:out value='${email}' />" placeholder="user@gmail.com">
                         </div>
                         <div class="full">
                             <label for="address">Địa chỉ hiện tại</label>

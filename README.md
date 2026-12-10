@@ -60,18 +60,7 @@ Hệ thống phục vụ 3 nhóm người dùng:
 - **Yêu cầu**: xem chi tiết, phản hồi, chuyển trạng thái chờ xử lý → đang xử lý → đã xử lý.
 - **Thông báo**: đăng/sửa/xóa tin tức hiển thị trên trang chủ.
 
-## 3. Tài khoản demo
-
-| Tài khoản | Mật khẩu | Vai trò | Ghi chú |
-| --- | --- | --- | --- |
-| `admin` | `123456` | Quản trị | Toàn quyền quản lý |
-| `tenant1` | `123456` | Người thuê | Phòng P101, có hóa đơn |
-| `tenant2` | `123456` | Người thuê | Phòng P201, có hóa đơn |
-| `tenant3` | `123456` | Người thuê | Đã kết thúc hợp đồng P103 |
-| `tenant4` | `123456` | Người thuê | Tài khoản đang bị khóa (demo) |
-
-Mật khẩu được lưu dưới dạng **SHA-256** (`TienIchMatKhau`). Tài khoản demo dùng chung mật khẩu
-`123456` nên hash trong file SQL giống nhau.
+Mật khẩu được lưu dưới dạng **SHA-256**
 
 ## 4. Cấu trúc thư mục (MVC)
 
@@ -341,10 +330,11 @@ Cách 2 — chạy trong IDE (Eclipse/IntelliJ/NetBeans):
 
 ### 6.7. Chạy nhanh sau khi khởi động lại máy (Windows)
 
-Trong thư mục dự án có sẵn 2 file tiện dụng, chỉ cần double-click:
+Trong thư mục dự án có sẵn các file tiện dụng, chỉ cần double-click:
 
 | File | Chức năng |
 | --- | --- |
+| `deploy.bat` | Build WAR (`mvn clean package`) → copy vào `webapps\` → chờ Tomcat deploy lại → mở trình duyệt. Dùng mỗi khi sửa code |
 | `khoi-dong.bat` | Tự bật MySQL (Laragon) nếu chưa chạy, bật Tomcat 10.1, chờ sẵn sàng rồi mở trình duyệt tại `http://localhost:8080/QuanLyPhongTro/` |
 | `tat.bat` | Tắt Tomcat (giữ MySQL cho các dự án khác) |
 | `tat.bat all` | Tắt cả Tomcat và MySQL (Laragon) |

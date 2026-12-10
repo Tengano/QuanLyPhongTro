@@ -22,15 +22,12 @@
 
         <div class="stats-grid cols-3">
             <div class="stat-card">
-                <div class="stat-icon green">✅</div>
                 <div><b>${availableCount}</b><span>Còn trống</span></div>
             </div>
             <div class="stat-card">
-                <div class="stat-icon red">🏠</div>
                 <div><b>${occupiedCount}</b><span>Đang thuê</span></div>
             </div>
             <div class="stat-card">
-                <div class="stat-icon amber">🛠️</div>
                 <div><b>${maintenanceCount}</b><span>Đang bảo trì</span></div>
             </div>
         </div>

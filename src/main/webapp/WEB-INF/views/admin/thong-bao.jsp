@@ -56,7 +56,6 @@
                             <tr>
                                 <td colspan="5">
                                     <div class="empty-state">
-                                        <div class="icon">📢</div>
                                         <h3>Chưa có thông báo</h3>
                                         <p>Đăng thông báo để người thuê nhận được thông tin mới.</p>
                                     </div>

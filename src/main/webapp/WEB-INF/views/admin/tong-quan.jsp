@@ -13,7 +13,6 @@
         <div class="admin-head">
             <div>
                 <h1>Tổng quan</h1>
-                <p>Cập nhật tình hình phòng trọ, hợp đồng và doanh thu.</p>
             </div>
             <div class="btn-row no-print">
                 <a class="btn btn-outline btn-sm" href="${ctx}/admin/invoices?action=form">+ Tạo hóa đơn</a>
@@ -23,37 +22,30 @@
 
         <div class="stats-grid">
             <div class="stat-card">
-                <div class="stat-icon">🏠</div>
                 <div><b>${stats.totalRooms}</b><span>Tổng số phòng</span></div>
             </div>
             <div class="stat-card">
-                <div class="stat-icon green">✅</div>
                 <div><b>${stats.availableRooms}</b><span>Phòng còn trống</span></div>
             </div>
             <div class="stat-card">
-                <div class="stat-icon amber">👥</div>
                 <div><b>${stats.totalTenants}</b><span>Người thuê</span></div>
             </div>
             <div class="stat-card">
-                <div class="stat-icon red">🧾</div>
                 <div><b>${stats.unpaidInvoices}</b><span>Hóa đơn chưa thu</span></div>
             </div>
         </div>
 
         <div class="stats-grid cols-3 mt-2">
             <div class="stat-card">
-                <div class="stat-icon blue">💰</div>
                 <div>
                     <b><fmt:formatNumber value="${stats.monthRevenue}" type="number" maxFractionDigits="0" /> đ</b>
                     <span>Doanh thu tháng này</span>
                 </div>
             </div>
             <div class="stat-card">
-                <div class="stat-icon green">📄</div>
                 <div><b>${stats.activeContracts}</b><span>Hợp đồng hiệu lực</span></div>
             </div>
             <div class="stat-card">
-                <div class="stat-icon amber">💬</div>
                 <div><b>${stats.pendingRequests}</b><span>Yêu cầu chờ xử lý</span></div>
             </div>
         </div>

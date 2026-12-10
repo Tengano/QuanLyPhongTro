@@ -8,24 +8,21 @@
 
 <div class="container">
     <div class="page-head">
-        <h1>Xin chào, <c:out value="${sessionScope.currentUser.fullName}" /> 👋</h1>
+        <h1>Xin chào, <c:out value="${sessionScope.currentUser.fullName}" /></h1>
         <p>Tổng quan hợp đồng, hóa đơn và yêu cầu của bạn tại KN.</p>
     </div>
 
     <div class="stats-grid cols-3">
         <div class="stat-card">
-            <div class="stat-icon">🏠</div>
             <div>
                 <b>${empty contract ? 'Chưa có' : contract.roomNumber}</b>
                 <span>Phòng đang thuê</span>
             </div>
         </div>
         <div class="stat-card">
-            <div class="stat-icon red">🧾</div>
             <div><b>${unpaidCount}</b><span>Hóa đơn chưa thanh toán</span></div>
         </div>
         <div class="stat-card">
-            <div class="stat-icon amber">💬</div>
             <div><b>${pendingRequestCount}</b><span>Yêu cầu đang chờ xử lý</span></div>
         </div>
     </div>

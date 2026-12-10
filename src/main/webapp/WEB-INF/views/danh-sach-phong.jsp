@@ -59,7 +59,6 @@
     <c:choose>
         <c:when test="${empty rooms}">
             <div class="empty-state">
-                <div class="icon">🔍</div>
                 <h3>Không có phòng phù hợp</h3>
                 <p>Hãy thử thay đổi từ khóa, trạng thái hoặc khoảng giá.</p>
                 <a class="btn btn-outline mt-2" href="${ctx}/rooms">Xem tất cả phòng</a>
@@ -76,8 +75,8 @@
                         <div class="room-body">
                             <h3><a href="${ctx}/rooms/detail?id=${room.id}">Phòng ${room.roomNumber}</a></h3>
                             <div class="room-meta">
-                                <span>📐 <fmt:formatNumber value="${room.area}" maxFractionDigits="1" /> m²</span>
-                                <span>🏢 Tầng ${room.floor}</span>
+                                <span>Diện tích: <fmt:formatNumber value="${room.area}" maxFractionDigits="1" /> m²</span>
+                                <span>Tầng ${room.floor}</span>
                             </div>
                             <p class="room-desc"><c:out value="${room.description}" /></p>
                             <div class="room-foot">

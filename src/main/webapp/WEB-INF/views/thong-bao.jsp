@@ -16,10 +16,10 @@
         <c:forEach var="post" items="${posts}">
             <article class="card post-card">
                 <div class="post-meta">
-                    <span>📢 Ban quản lý</span>
+                    <span>Ban quản lý</span>
                     <span>🗓 <fmt:formatDate value="${post.createdAt}" pattern="dd/MM/yyyy HH:mm" /></span>
                     <c:if test="${not empty post.authorName}">
-                        <span>✍️ <c:out value="${post.authorName}" /></span>
+                        <span>Người đăng: <c:out value="${post.authorName}" /></span>
                     </c:if>
                 </div>
                 <h2><a href="${ctx}/posts/detail?id=${post.id}"><c:out value="${post.title}" /></a></h2>
@@ -29,7 +29,6 @@
         </c:forEach>
         <c:if test="${empty posts}">
             <div class="empty-state">
-                <div class="icon">📭</div>
                 <h3>Chưa có thông báo nào</h3>
                 <p>Ban quản lý sẽ đăng thông tin mới tại đây.</p>
             </div>

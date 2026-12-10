@@ -8,13 +8,13 @@
     <div class="container">
         <div class="auth-wrap">
             <div class="auth-side">
-                <h2>Chào mừng trở lại!</h2>
+                <h2>Chào mừng!</h2>
                 <p>Đăng nhập để theo dõi phòng đang thuê, hóa đơn điện nước và gửi yêu cầu đến ban quản lý.</p>
                 <ul>
-                    <li>✅ Xem hóa đơn và chỉ số điện, nước hằng tháng</li>
-                    <li>✅ Theo dõi hợp đồng và tiền cọc</li>
-                    <li>✅ Gửi phản ánh, yêu cầu sửa chữa</li>
-                    <li>✅ Quản lý thông tin cá nhân</li>
+                    <li>- Xem hóa đơn và chỉ số điện, nước hằng tháng</li>
+                    <li>- Theo dõi hợp đồng và tiền cọc</li>
+                    <li>- Gửi phản ánh, yêu cầu sửa chữa</li>
+                    <li>- Quản lý thông tin cá nhân</li>
                 </ul>
             </div>
             <div class="auth-card">
@@ -33,7 +33,7 @@
                     <div class="mb-2">
                         <label for="username">Tên đăng nhập</label>
                         <input type="text" id="username" name="username" required autofocus
-                               value="<c:out value='${username}' />" placeholder="admin hoặc tenant1">
+                               value="<c:out value='${username}' />" placeholder="Tài khoản">
                     </div>
                     <div class="mb-2">
                         <label for="password">Mật khẩu</label>
@@ -44,10 +44,6 @@
 
                 <div class="auth-foot">Chưa có tài khoản?
                     <a href="${ctx}/register">Đăng ký ngay</a>
-                </div>
-                <div class="auth-demo">
-                    Tài khoản demo: <b>admin / 123456</b> (quản lý) ·
-                    <b>tenant1 / 123456</b> (người thuê)
                 </div>
             </div>
         </div>

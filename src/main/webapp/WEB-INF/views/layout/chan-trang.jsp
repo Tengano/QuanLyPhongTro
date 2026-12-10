@@ -9,28 +9,27 @@
                 <div class="footer-brand"><span class="brand-icon">🏠</span> KN</div>
                 <p>Hệ thống quản lý phòng trọ dành cho chủ nhà và người thuê: phòng, hợp đồng,
                     hóa đơn điện nước, yêu cầu sửa chữa và thông báo.</p>
-                <p class="small">Đồ án Java Web — Servlet/JSP + JDBC + MySQL.</p>
             </div>
             <div>
                 <h4>Liên hệ</h4>
                 <ul>
-                    <li>📍 12 Nguyễn Trãi, Quận 5, TP. Hồ Chí Minh</li>
-                    <li>📞 0901 234 567</li>
-                    <li>✉️ hotro@nhatro.vn</li>
+                    <li>📍 Phường Trường Vinh, Nghệ An</li>
+                    <li>📞 0337336226</li>
+                    <li>✉️ support@nhatro.vn</li>
                 </ul>
             </div>
             <div>
                 <h4>Liên kết nhanh</h4>
                 <ul>
                     <li><a href="${ctx}/rooms">Danh sách phòng</a></li>
-                    <li><a href="${ctx}/posts">Thông báo mới</a></li>
+                    <li><a href="${ctx}/posts">Thông báo</a></li>
                     <li><a href="${ctx}/login">Đăng nhập</a></li>
-                    <li><a href="${ctx}/register">Đăng ký thuê phòng</a></li>
+                    <li><a href="${ctx}/register">Đăng ký</a></li>
                 </ul>
             </div>
         </div>
     </div>
-    <div class="footer-bottom">© 2026 KN — Website quản lý phòng trọ.</div>
+    <div class="footer-bottom">Designed by Nguyen Xuan Khoi.</div>
 </footer>
 <script src="${ctx}/assets/js/chinh.js"></script>
 </body>

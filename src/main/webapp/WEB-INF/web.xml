@@ -6,9 +6,6 @@
 
     <display-name>Quản lý phòng trọ</display-name>
 
-    <!-- Servlet và Filter được khai báo bằng annotation:
-         @WebServlet ở controller/**, @WebFilter ở filter/** -->
-
     <welcome-file-list>
         <welcome-file>trang-mo-dau.jsp</welcome-file>
     </welcome-file-list>

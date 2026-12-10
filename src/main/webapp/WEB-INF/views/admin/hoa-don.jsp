@@ -20,11 +20,9 @@
 
         <div class="stats-grid cols-3">
             <div class="stat-card">
-                <div class="stat-icon red">🧾</div>
                 <div><b>${unpaidCount}</b><span>Hóa đơn chưa thu</span></div>
             </div>
             <div class="stat-card">
-                <div class="stat-icon green">💰</div>
                 <div>
                     <b><fmt:formatNumber value="${currentMonthRevenue}" type="number"
                                          maxFractionDigits="0" /> đ</b>
@@ -32,7 +30,6 @@
                 </div>
             </div>
             <div class="stat-card">
-                <div class="stat-icon blue">📅</div>
                 <div><b>${totalItems}</b><span>Hóa đơn trong bộ lọc</span></div>
             </div>
         </div>
