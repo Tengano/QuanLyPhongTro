@@ -9,7 +9,7 @@
 <section class="hero">
     <div class="container hero-grid">
         <div>
-            <span class="eyebrow">Nhà trọ hiện đại · An cư lạc nghiệp</span>
+            <span class="eyebrow">Hệ thống quản lý phòng trọ hiện đại</span>
             <h1>Tìm phòng trọ phù hợp,<br>quản lý <span>dễ dàng</span>.</h1>
             <p class="lead">KN giúp người thuê xem phòng, hợp đồng và hóa đơn mọi lúc;
                 giúp chủ nhà quản lý phòng, khách thuê và doanh thu trên một hệ thống duy nhất.</p>

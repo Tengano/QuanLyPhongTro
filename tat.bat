@@ -3,9 +3,7 @@ setlocal EnableExtensions
 title Tat QuanLyPhongTro (KN)
 
 rem ============================================================
-rem  TAT DU AN QUAN LY PHONG TRO
-rem  - Mac dinh: chi tat Tomcat (MySQL van chay cho cac du an khac)
-rem  - Tat ca:   tat.bat all  (tat them MySQL Laragon)
+rem  TAT DU AN 
 rem ============================================================
 
 set "CATALINA_HOME=K:\Apps\apache-tomcat-10.1.62"

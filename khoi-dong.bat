@@ -3,11 +3,7 @@ setlocal EnableExtensions EnableDelayedExpansion
 title Khoi dong QuanLyPhongTro (KN)
 
 rem ============================================================
-rem  KHOI DONG DU AN QUAN LY PHONG TRO
-rem  - Bat MySQL (Laragon) neu chua chay
-rem  - Bat Tomcat 10.1 neu chua chay
-rem  - Mo trinh duyet tai http://localhost:8080/QuanLyPhongTro/
-rem  Chi can double-click file nay sau khi khoi dong lai may.
+rem  KHOI DONG DU AN 
 rem ============================================================
 
 set "JAVA_HOME=K:\Apps\jdk-17"
