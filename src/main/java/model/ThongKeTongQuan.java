@@ -1,8 +1,5 @@
 package model;
 
-import java.util.ArrayList;
-import java.util.List;
-
 /** Các số liệu tổng hợp hiển thị trên bảng điều khiển quản trị. */
 public class ThongKeTongQuan {
     private int totalRooms;
@@ -12,10 +9,7 @@ public class ThongKeTongQuan {
     private int totalTenants;
     private int activeContracts;
     private int unpaidInvoices;
-    private int pendingRequests;
     private double monthRevenue;
-    private double totalRevenue;
-    private List<DoanhThuThang> revenueByMonth = new ArrayList<>();
 
     public int getTotalRooms() {
         return totalRooms;
@@ -73,36 +67,12 @@ public class ThongKeTongQuan {
         this.unpaidInvoices = unpaidInvoices;
     }
 
-    public int getPendingRequests() {
-        return pendingRequests;
-    }
-
-    public void setPendingRequests(int pendingRequests) {
-        this.pendingRequests = pendingRequests;
-    }
-
     public double getMonthRevenue() {
         return monthRevenue;
     }
 
     public void setMonthRevenue(double monthRevenue) {
         this.monthRevenue = monthRevenue;
-    }
-
-    public double getTotalRevenue() {
-        return totalRevenue;
-    }
-
-    public void setTotalRevenue(double totalRevenue) {
-        this.totalRevenue = totalRevenue;
-    }
-
-    public List<DoanhThuThang> getRevenueByMonth() {
-        return revenueByMonth;
-    }
-
-    public void setRevenueByMonth(List<DoanhThuThang> revenueByMonth) {
-        this.revenueByMonth = revenueByMonth;
     }
 
     /** Tỷ lệ lấp đầy phòng (%), làm tròn 1 chữ số thập phân. */

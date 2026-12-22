@@ -30,7 +30,7 @@
             <ul>
                 <li><span>- Thông tin phòng, giá thuê và tiện ích rõ ràng, cập nhật liên tục.</span></li>
                 <li><span>- Hóa đơn điện nước minh bạch theo chỉ số đồng hồ từng phòng.</span></li>
-                <li><span>- Gửi yêu cầu sửa chữa trực tuyến và theo dõi tiến độ xử lý.</span></li>
+                <li><span>- Người thuê đăng nhập để theo dõi hợp đồng và hóa đơn của mình.</span></li>
                 <li><span>- Quản lý hợp đồng, ngày hết hạn và tiền cọc tập trung.</span></li>
             </ul>
         </div>
@@ -82,34 +82,6 @@
                 </div>
             </c:otherwise>
         </c:choose>
-    </div>
-</section>
-
-<section class="section alt">
-    <div class="container">
-        <div class="section-head">
-            <div>
-                <span class="eyebrow-line"></span>
-                <h2>Thông báo mới nhất</h2>
-                <p>Thông tin thu tiền, quy định và lịch bảo trì khu trọ.</p>
-            </div>
-            <a class="btn btn-outline" href="${ctx}/posts">Tất cả thông báo →</a>
-        </div>
-        <div class="post-list">
-            <c:forEach var="post" items="${posts}">
-                <article class="card post-card">
-                    <div class="post-meta">
-                        <span>Ban quản lý</span>
-                        <span>🗓 <fmt:formatDate value="${post.createdAt}" pattern="dd/MM/yyyy HH:mm" /></span>
-                    </div>
-                    <h2><a href="${ctx}/posts/detail?id=${post.id}"><c:out value="${post.title}" /></a></h2>
-                    <p><c:out value="${post.summary}" /></p>
-                </article>
-            </c:forEach>
-            <c:if test="${empty posts}">
-                <p class="muted">Chưa có thông báo nào.</p>
-            </c:if>
-        </div>
     </div>
 </section>
 

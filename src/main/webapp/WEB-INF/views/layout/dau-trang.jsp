@@ -21,7 +21,6 @@
         <nav class="main-nav">
             <a href="${ctx}/home" class="${servletPath == '/home' ? 'active' : ''}">Trang chủ</a>
             <a href="${ctx}/rooms" class="${fn:startsWith(servletPath, '/rooms') ? 'active' : ''}">Phòng trọ</a>
-            <a href="${ctx}/posts" class="${fn:startsWith(servletPath, '/posts') ? 'active' : ''}">Thông báo</a>
             <c:if test="${not empty sessionScope.currentUser}">
                 <c:choose>
                     <c:when test="${sessionScope.currentUser.admin}">

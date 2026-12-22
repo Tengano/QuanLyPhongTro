@@ -4,11 +4,9 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 import model.HoaDon;
-import model.DoanhThuThang;
 
 /** Truy vấn bảng hoa_don, kèm thông tin hợp đồng / phòng / người thuê. */
 public class HoaDonDAO extends KetNoiCSDL {
@@ -251,38 +249,6 @@ public class HoaDonDAO extends KetNoiCSDL {
             e.printStackTrace();
         }
         return 0;
-    }
-
-    public double sumRevenueAll() {
-        String sql = "SELECT COALESCE(SUM(tong_tien), 0) FROM hoa_don WHERE trang_thai = 'DA_THANH_TOAN'";
-        try (PreparedStatement ps = connection.prepareStatement(sql);
-                ResultSet rs = ps.executeQuery()) {
-            if (rs.next()) {
-                return rs.getDouble(1);
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        return 0;
-    }
-
-    /** Doanh thu các tháng gần nhất (trả về theo thứ tự tăng dần để vẽ biểu đồ). */
-    public List<DoanhThuThang> revenueByMonth(int limit) {
-        List<DoanhThuThang> list = new ArrayList<>();
-        String sql = "SELECT `thang`, SUM(tong_tien) AS total FROM hoa_don "
-                + "WHERE trang_thai = 'DA_THANH_TOAN' GROUP BY `thang` ORDER BY `thang` DESC LIMIT ?";
-        try (PreparedStatement ps = connection.prepareStatement(sql)) {
-            ps.setInt(1, limit);
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    list.add(new DoanhThuThang(rs.getString("thang"), rs.getDouble("total")));
-                }
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        Collections.reverse(list);
-        return list;
     }
 
     private void appendFilters(StringBuilder sql, List<Object> params, String month, String status,

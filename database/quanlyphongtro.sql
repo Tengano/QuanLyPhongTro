@@ -14,12 +14,13 @@ USE quanlyphongtro;
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS hoa_don;
-DROP TABLE IF EXISTS yeu_cau;
-DROP TABLE IF EXISTS thong_bao;
 DROP TABLE IF EXISTS hop_dong;
-DROP TABLE IF EXISTS dich_vu;
 DROP TABLE IF EXISTS phong;
 DROP TABLE IF EXISTS nguoi_dung;
+-- Dọn các bảng của tính năng đã lược bớt (nếu CSDL còn từ phiên bản cũ)
+DROP TABLE IF EXISTS yeu_cau;
+DROP TABLE IF EXISTS thong_bao;
+DROP TABLE IF EXISTS dich_vu;
 SET FOREIGN_KEY_CHECKS = 1;
 
 -- ---------------------------------------------------------------------
@@ -55,19 +56,7 @@ CREATE TABLE phong (
 ) ENGINE = InnoDB;
 
 -- ---------------------------------------------------------------------
--- 3. dich_vu: bảng giá dịch vụ (điện, nước, internet, rác, gửi xe...)
--- ---------------------------------------------------------------------
-CREATE TABLE dich_vu (
-    id           INT AUTO_INCREMENT PRIMARY KEY,
-    ten          VARCHAR(100)  NOT NULL,
-    don_vi       VARCHAR(30)   NOT NULL,
-    don_gia      DECIMAL(12,0) NOT NULL DEFAULT 0,
-    mo_ta        VARCHAR(255),
-    dang_ap_dung TINYINT(1)    NOT NULL DEFAULT 1
-) ENGINE = InnoDB;
-
--- ---------------------------------------------------------------------
--- 4. hop_dong: hợp đồng thuê phòng
+-- 3. hop_dong: hợp đồng thuê phòng
 -- ---------------------------------------------------------------------
 CREATE TABLE hop_dong (
     id              INT AUTO_INCREMENT PRIMARY KEY,
@@ -88,7 +77,7 @@ CREATE TABLE hop_dong (
 ) ENGINE = InnoDB;
 
 -- ---------------------------------------------------------------------
--- 5. hoa_don: hóa đơn hằng tháng
+-- 4. hoa_don: hóa đơn hằng tháng
 --    tong_tien = tien_phong
 --              + (chi_so_dien_moi - chi_so_dien_cu) * don_gia_dien
 --              + (chi_so_nuoc_moi - chi_so_nuoc_cu) * don_gia_nuoc
@@ -115,37 +104,6 @@ CREATE TABLE hoa_don (
     UNIQUE KEY uk_hoa_don_hop_dong_thang (hop_dong_id, thang),
     INDEX idx_hoa_don_thang (thang),
     INDEX idx_hoa_don_trang_thai (trang_thai)
-) ENGINE = InnoDB;
-
--- ---------------------------------------------------------------------
--- 6. yeu_cau: yêu cầu / phản ánh của người thuê
--- ---------------------------------------------------------------------
-CREATE TABLE yeu_cau (
-    id             INT AUTO_INCREMENT PRIMARY KEY,
-    nguoi_dung_id  INT NOT NULL,
-    phong_id       INT NULL,
-    tieu_de        VARCHAR(150) NOT NULL,
-    noi_dung       TEXT NOT NULL,
-    trang_thai     ENUM('CHO_XU_LY','DANG_XU_LY','DA_XU_LY') NOT NULL DEFAULT 'CHO_XU_LY',
-    phan_hoi       TEXT,
-    ngay_tao       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    ngay_phan_hoi  DATETIME NULL,
-    CONSTRAINT fk_yeu_cau_nguoi_dung FOREIGN KEY (nguoi_dung_id) REFERENCES nguoi_dung(id) ON DELETE CASCADE,
-    CONSTRAINT fk_yeu_cau_phong      FOREIGN KEY (phong_id)      REFERENCES phong(id) ON DELETE SET NULL,
-    INDEX idx_yeu_cau_nguoi_dung (nguoi_dung_id),
-    INDEX idx_yeu_cau_trang_thai (trang_thai)
-) ENGINE = InnoDB;
-
--- ---------------------------------------------------------------------
--- 7. thong_bao: thông báo / tin tức từ ban quản lý
--- ---------------------------------------------------------------------
-CREATE TABLE thong_bao (
-    id          INT AUTO_INCREMENT PRIMARY KEY,
-    tieu_de     VARCHAR(200) NOT NULL,
-    noi_dung    TEXT NOT NULL,
-    tac_gia_id  INT NULL,
-    ngay_tao    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT fk_thong_bao_tac_gia FOREIGN KEY (tac_gia_id) REFERENCES nguoi_dung(id) ON DELETE SET NULL
 ) ENGINE = InnoDB;
 
 -- =====================================================================
@@ -191,13 +149,6 @@ INSERT INTO phong (id, so_phong, tang, dien_tich, gia, trang_thai, mo_ta, hinh_a
  'Phòng 24 m² ban công rộng, nhìn ra sân trong. Cách trạm xe buýt 200 m, thuận tiện đi lại.',
  'assets/images/phong-2.svg', '2026-01-02 08:10:00');
 
-INSERT INTO dich_vu (id, ten, don_vi, don_gia, mo_ta, dang_ap_dung) VALUES
-(1, 'Điện sinh hoạt', 'kWh',    3500, 'Tính theo chỉ số đồng hồ điện riêng từng phòng', 1),
-(2, 'Nước sinh hoạt', 'm³',    15000, 'Tính theo chỉ số đồng hồ nước riêng từng phòng', 1),
-(3, 'Internet',       'tháng', 100000, 'Wifi cáp quang 150 Mbps dùng chung', 1),
-(4, 'Phí rác',        'tháng',  20000, 'Thu gom rác sinh hoạt hằng ngày', 1),
-(5, 'Gửi xe máy',     'tháng',  80000, 'Khu để xe có camera và mái che', 1);
-
 -- Hợp đồng: 2 hợp đồng đang hiệu lực + 1 hợp đồng đã kết thúc
 INSERT INTO hop_dong (id, phong_id, nguoi_thue_id, ngay_bat_dau, ngay_ket_thuc, tien_coc, tien_thue_thang, trang_thai, ghi_chu, ngay_tao) VALUES
 (1, 1, 2, '2026-01-15', '2027-01-15', 5000000, 2500000, 'HIEU_LUC',
@@ -221,41 +172,11 @@ INSERT INTO hoa_don (id, hop_dong_id, thang, tien_phong, chi_so_dien_cu, chi_so_
 (5, 2, '2026-11', 2600000, 548, 612, 3500, 105, 112, 15000, 200000,
  'Internet 100.000 + Rác 20.000 + Gửi xe 80.000', 3129000, 'CHUA_THANH_TOAN', '2026-11-20 08:00:00', NULL);
 
--- Yêu cầu / phản ánh
-INSERT INTO yeu_cau (id, nguoi_dung_id, phong_id, tieu_de, noi_dung, trang_thai, phan_hoi, ngay_tao, ngay_phan_hoi) VALUES
-(1, 2, 1, 'Máy lạnh không mát',
- 'Máy lạnh phòng P101 chạy nhưng không mát, em đã vệ sinh lưới lọc mà vẫn không cải thiện. Nhờ ban quản lý kiểm tra giúp.',
- 'CHO_XU_LY', NULL, '2026-11-18 09:30:00', NULL),
-(2, 3, 5, 'Vòi nước nhà vệ sinh bị rò rỉ',
- 'Vòi nước trong nhà vệ sinh bị nhỏ giọt liên tục, em đã khóa van tạm thời. Mong ban quản lý cử thợ sớm.',
- 'DANG_XU_LY', 'Ban quản lý đã tiếp nhận, thợ sẽ đến kiểm tra trong ngày 20/11/2026.', '2026-11-19 08:10:00', '2026-11-19 15:20:00'),
-(3, 4, NULL, 'Hỏi thủ tục trả phòng và hoàn cọc',
- 'Em muốn hỏi thủ tục trả phòng trước hạn và thời gian hoàn lại tiền cọc. Nhờ ban quản lý hướng dẫn.',
- 'DA_XU_LY', 'Bạn vui lòng báo trước 30 ngày. Tiền cọc được hoàn sau khi kiểm tra phòng và đối chiếu công nợ.', '2026-11-10 10:00:00', '2026-11-10 16:45:00'),
-(4, 5, NULL, 'Đăng ký xem phòng P202',
- 'Em muốn đến xem phòng P202 vào chiều thứ Bảy tuần này, khoảng 15 giờ. Nhờ ban quản lý sắp xếp.',
- 'CHO_XU_LY', NULL, '2026-11-21 19:05:00', NULL);
-
--- Thông báo / tin tức
-INSERT INTO thong_bao (id, tieu_de, noi_dung, tac_gia_id, ngay_tao) VALUES
-(1, 'Thông báo lịch thu tiền phòng tháng 12/2026',
- 'Ban quản lý thông báo thu tiền phòng và các khoản dịch vụ tháng 12/2026 từ ngày 01/12 đến hết ngày 05/12/2026, tại văn phòng tầng trệt. Quý khách vui lòng kiểm tra chỉ số điện, nước trên hóa đơn trước khi thanh toán. Hình thức thanh toán: tiền mặt hoặc chuyển khoản theo thông tin in trên hóa đơn.',
- 1, '2026-11-20 08:00:00'),
-(2, 'Quy định về giờ giấc và giữ gìn an ninh',
- 'Nhằm đảm bảo an ninh chung, cổng chính đóng lúc 23 giờ 30 hằng ngày. Khách đến chơi vui lòng liên hệ trước với ban quản lý. Các phòng cần khóa cửa cẩn thận khi ra ngoài và không tự ý sử dụng thiết bị điện có công suất lớn.',
- 1, '2026-11-12 14:30:00'),
-(3, 'Tạm ngưng cấp nước để bảo trì bồn chứa',
- 'Ban quản lý sẽ tạm ngưng cấp nước từ 13 giờ đến 17 giờ ngày 24/11/2026 để vệ sinh bồn chứa và sửa van tổng. Mong quý khách chủ động dự trữ nước sinh hoạt. Trân trọng cảm ơn.',
- 1, '2026-11-18 09:00:00');
-
 -- Kiểm tra nhanh sau khi import
 SELECT 'nguoi_dung' AS ten_bang, COUNT(*) AS tong_so FROM nguoi_dung
 UNION ALL SELECT 'phong', COUNT(*) FROM phong
-UNION ALL SELECT 'dich_vu', COUNT(*) FROM dich_vu
 UNION ALL SELECT 'hop_dong', COUNT(*) FROM hop_dong
-UNION ALL SELECT 'hoa_don', COUNT(*) FROM hoa_don
-UNION ALL SELECT 'yeu_cau', COUNT(*) FROM yeu_cau
-UNION ALL SELECT 'thong_bao', COUNT(*) FROM thong_bao;
+UNION ALL SELECT 'hoa_don', COUNT(*) FROM hoa_don;
 
 
 

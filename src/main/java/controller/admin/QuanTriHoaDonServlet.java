@@ -1,11 +1,9 @@
 package controller.admin;
 
 import java.io.IOException;
-import java.util.List;
 
 import dal.HopDongDAO;
 import dal.HoaDonDAO;
-import dal.DichVuDAO;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -13,7 +11,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import model.HopDong;
 import model.HoaDon;
-import model.DichVu;
 import util.TienIchWeb;
 
 /** Quản lý hóa đơn: tạo từ hợp đồng, nhập chỉ số điện/nước, ghi nhận thanh toán. */
@@ -21,14 +18,16 @@ import util.TienIchWeb;
 public class QuanTriHoaDonServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
     private static final int PAGE_SIZE = 10;
+    /** Đơn giá mặc định (đ) gợi ý khi tạo hóa đơn mới; quản lý có thể sửa trực tiếp trên biểu mẫu. */
+    private static final double DEFAULT_ELECTRIC_PRICE = 3500;
+    private static final double DEFAULT_WATER_PRICE = 15000;
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String action = TienIchWeb.trim(request.getParameter("action"));
         try (HoaDonDAO invoiceDAO = new HoaDonDAO();
-                HopDongDAO contractDAO = new HopDongDAO();
-                DichVuDAO serviceDAO = new DichVuDAO()) {
+                HopDongDAO contractDAO = new HopDongDAO()) {
             if ("form".equals(action)) {
                 int id = TienIchWeb.parseInt(request.getParameter("id"), 0);
                 int contractId = TienIchWeb.parseInt(request.getParameter("contractId"), 0);
@@ -43,7 +42,7 @@ public class QuanTriHoaDonServlet extends HttpServlet {
                     contract = contractDAO.getById(invoice.getContractId());
                 } else {
                     contract = contractId > 0 ? contractDAO.getById(contractId) : null;
-                    invoice = buildSuggestion(contract, invoiceDAO, serviceDAO);
+                    invoice = buildSuggestion(contract, invoiceDAO);
                 }
                 request.setAttribute("invoice", invoice);
                 request.setAttribute("contract", contract);
@@ -109,17 +108,12 @@ public class QuanTriHoaDonServlet extends HttpServlet {
         request.getRequestDispatcher("/WEB-INF/views/admin/hoa-don.jsp").forward(request, response);
     }
 
-    /** Tạo hóa đơn nháp sẵn từ hợp đồng: tiền phòng + chỉ số cũ + đơn giá dịch vụ. */
-    private HoaDon buildSuggestion(HopDong contract, HoaDonDAO invoiceDAO, DichVuDAO serviceDAO) {
+    /** Tạo hóa đơn nháp sẵn từ hợp đồng: tiền phòng + chỉ số cũ theo hóa đơn gần nhất. */
+    private HoaDon buildSuggestion(HopDong contract, HoaDonDAO invoiceDAO) {
         HoaDon invoice = new HoaDon();
         invoice.setMonth(TienIchWeb.currentMonth());
-        List<DichVu> services = serviceDAO.getActive();
-        invoice.setElectricPrice(servicePrice(services, "điện", 3500));
-        invoice.setWaterPrice(servicePrice(services, "nước", 15000));
-        invoice.setOtherFee(defaultOtherFee(services));
-        if (invoice.getOtherFee() > 0) {
-            invoice.setOtherNote("Internet + Rác + Gửi xe");
-        }
+        invoice.setElectricPrice(DEFAULT_ELECTRIC_PRICE);
+        invoice.setWaterPrice(DEFAULT_WATER_PRICE);
         if (contract == null) {
             return invoice;
         }
@@ -133,24 +127,6 @@ public class QuanTriHoaDonServlet extends HttpServlet {
             invoice.setWaterNew(latest.getWaterNew());
         }
         return invoice;
-    }
-
-    private double servicePrice(List<DichVu> services, String keyword, double fallback) {
-        return services.stream()
-                .filter(service -> service.getName().toLowerCase().contains(keyword))
-                .mapToDouble(DichVu::getUnitPrice)
-                .findFirst()
-                .orElse(fallback);
-    }
-
-    private double defaultOtherFee(List<DichVu> services) {
-        return services.stream()
-                .filter(service -> {
-                    String name = service.getName().toLowerCase();
-                    return name.contains("internet") || name.contains("rác") || name.contains("xe");
-                })
-                .mapToDouble(DichVu::getUnitPrice)
-                .sum();
     }
 
     @Override

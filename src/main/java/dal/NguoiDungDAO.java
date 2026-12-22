@@ -166,7 +166,7 @@ public class NguoiDungDAO extends KetNoiCSDL {
             ps.setInt(1, id);
             return ps.executeUpdate() == 1;
         } catch (SQLException e) {
-            // Thường gặp: người thuê đã có hợp đồng / yêu cầu (ràng buộc khóa ngoại)
+            // Thường gặp: người thuê đã có hợp đồng (ràng buộc khóa ngoại)
             e.printStackTrace();
             return false;
         }

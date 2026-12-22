@@ -7,8 +7,8 @@
         <div class="footer-grid">
             <div>
                 <div class="footer-brand"><span class="brand-icon">🏠</span> KN</div>
-                <p>Hệ thống quản lý phòng trọ dành cho chủ nhà và người thuê: phòng, hợp đồng,
-                    hóa đơn điện nước, yêu cầu sửa chữa và thông báo.</p>
+                <p>Hệ thống quản lý phòng trọ dành cho chủ nhà và người thuê: phòng, hợp đồng
+                    và hóa đơn điện nước.</p>
             </div>
             <div>
                 <h4>Liên hệ</h4>
@@ -22,7 +22,6 @@
                 <h4>Liên kết nhanh</h4>
                 <ul>
                     <li><a href="${ctx}/rooms">Danh sách phòng</a></li>
-                    <li><a href="${ctx}/posts">Thông báo</a></li>
                     <li><a href="${ctx}/login">Đăng nhập</a></li>
                     <li><a href="${ctx}/register">Đăng ký</a></li>
                 </ul>

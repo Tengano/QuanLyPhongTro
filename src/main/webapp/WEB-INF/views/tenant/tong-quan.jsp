@@ -9,10 +9,10 @@
 <div class="container">
     <div class="page-head">
         <h1>Xin chào, <c:out value="${sessionScope.currentUser.fullName}" /></h1>
-        <p>Tổng quan hợp đồng, hóa đơn và yêu cầu của bạn tại KN.</p>
+        <p>Tổng quan hợp đồng và hóa đơn thuê phòng của bạn tại KN.</p>
     </div>
 
-    <div class="stats-grid cols-3">
+    <div class="stats-grid cols-2">
         <div class="stat-card">
             <div>
                 <b>${empty contract ? 'Chưa có' : contract.roomNumber}</b>
@@ -21,9 +21,6 @@
         </div>
         <div class="stat-card">
             <div><b>${unpaidCount}</b><span>Hóa đơn chưa thanh toán</span></div>
-        </div>
-        <div class="stat-card">
-            <div><b>${pendingRequestCount}</b><span>Yêu cầu đang chờ xử lý</span></div>
         </div>
     </div>
 
@@ -89,37 +86,6 @@
             </div>
         </div>
     </div>
-
-    <div class="card">
-        <div class="card-head">
-            <h2>Yêu cầu gần đây</h2>
-            <a class="btn btn-sm btn-outline" href="${ctx}/tenant/requests">Gửi yêu cầu mới</a>
-        </div>
-        <div class="card-body">
-            <c:choose>
-                <c:when test="${empty recentRequests}">
-                    <p class="muted">Bạn chưa gửi yêu cầu nào. Hãy dùng mục “Yêu cầu” để phản ánh sự cố.</p>
-                </c:when>
-                <c:otherwise>
-                    <ul class="dash-list">
-                        <c:forEach var="item" items="${recentRequests}">
-                            <li>
-                                <div>
-                                    <b><c:out value="${item.title}" /></b>
-                                    <div class="small muted">
-                                        <fmt:formatDate value="${item.createdAt}" pattern="dd/MM/yyyy HH:mm" />
-                                        <c:if test="${not empty item.roomNumber}"> · Phòng ${item.roomNumber}</c:if>
-                                    </div>
-                                </div>
-                                <span class="badge ${item.statusCss}">${item.statusLabel}</span>
-                            </li>
-                        </c:forEach>
-                    </ul>
-                </c:otherwise>
-            </c:choose>
-        </div>
-    </div>
 </div>
 
 <jsp:include page="/WEB-INF/views/layout/chan-trang.jsp" />
-
