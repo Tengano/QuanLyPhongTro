@@ -143,14 +143,3 @@ Tổng tiền = tiền phòng
 Chỉ số mới phải lớn hơn hoặc bằng chỉ số cũ. Khi mở biểu mẫu tạo hóa đơn, hệ thống lấy chỉ số
 mới của hóa đơn gần nhất làm chỉ số cũ gợi ý, tránh nhập lại. Đơn giá điện/nước được gợi ý sẵn
 3.500 đ/kWh và 15.000 đ/m³ (sửa trực tiếp trên biểu mẫu nếu cần).
-
-## 5. Cài đặt và chạy
-
-### 5.1. Yêu cầu môi trường
-
-- **JDK 17+** (`java -version` phải chạy được)
-- **Apache Maven 3.8+**
-- **MySQL 8.x** (Laragon/XAMPP/MySQL Server) đang chạy ở `localhost:3306`
-- **Apache Tomcat 10.0 hoặc 10.1** (Jakarta EE 9/10)
-- IDE/trình soạn thảo đặt encoding **UTF-8** (Maven đã cấu hình `sourceEncoding=UTF-8`)
-

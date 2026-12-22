@@ -1,10 +1,4 @@
 # Câu hỏi thường gặp khi bảo vệ đồ án — KN Quản lý phòng trọ
-
-Tài liệu ôn nhanh: các câu hỏi giáo viên hay hỏi về **logic** và câu trả lời khái quát
-(chỉ nêu ý chính "vì sao"). Phạm vi đồ án đã được lược bớt còn các chức năng cốt lõi:
-đăng nhập/phân quyền, xem phòng, quản lý phòng – người thuê – hợp đồng – hóa đơn,
-hồ sơ cá nhân (đã bỏ Thông báo, Yêu cầu, Bảng giá dịch vụ và biểu đồ doanh thu).
-
 ## 1. Tổng quan & kiến trúc
 
 **1. Hệ thống có những chức năng chính nào?**
