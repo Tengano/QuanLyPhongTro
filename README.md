@@ -20,9 +20,6 @@ Hệ thống phục vụ 3 nhóm người dùng:
 - Giao diện HTML5/CSS3 thuần (tương thích nhiều kích thước màn hình), JavaScript thuần
 - Mô hình **MVC**: `controller` → `dal` → `model`, view JSP đặt trong `WEB-INF/views`
 
-> Không dùng framework ORM (Hibernate/JPA) hay Spring — đúng yêu cầu môn học
-> "Servlet/JSP + JDBC + MySQL".
-
 ## 2. Chức năng chi tiết
 
 ### 2.1. Khu vực công khai
